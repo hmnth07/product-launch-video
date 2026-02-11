@@ -1,0 +1,28 @@
+{
+  "name": "hacker",
+  "displayName": "Hacker Terminal",
+  "colors": {
+    "background": "#0a0a0a",
+    "primary": "#00ff41",
+    "secondary": "#008f11",
+    "accent": "#00ff41",
+    "text": "#ffffff",
+    "textMuted": "#888888"
+  },
+  "typography": {
+    "headingFont": "JetBrains Mono",
+    "bodyFont": "Inter",
+    "codeFont": "JetBrains Mono"
+  },
+  "transitions": {
+    "default": "glitch",
+    "intro": "terminal-boot",
+    "outro": "fade-scanlines"
+  },
+  "effects": {
+    "scanlines": true,
+    "crt": true,
+    "particles": "matrix"
+  },
+  "musicPreference": "electronic"
+}

@@ -1,0 +1,28 @@
+{
+  "name": "indie",
+  "displayName": "Indie Creator",
+  "colors": {
+    "background": "#fef3c7",
+    "primary": "#d97706",
+    "secondary": "#b45309",
+    "accent": "#f59e0b",
+    "text": "#1c1917",
+    "textMuted": "#78716c"
+  },
+  "typography": {
+    "headingFont": "Inter",
+    "bodyFont": "Inter",
+    "codeFont": "JetBrains Mono"
+  },
+  "transitions": {
+    "default": "zoom-in",
+    "intro": "bounce",
+    "outro": "fade"
+  },
+  "effects": {
+    "scanlines": false,
+    "crt": false,
+    "particles": "confetti"
+  },
+  "musicPreference": "acoustic"
+}

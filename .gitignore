@@ -1,0 +1,17 @@
+.env
+.venv/
+__pycache__/
+*.pyc
+node_modules/
+output/*.mp4
+output/*.json
+assets/music/*.mp3
+assets/sfx/*.mp3
+*.egg-info/
+dist/
+build/
+.DS_Store
+remotion/public/captures/
+remotion/public/sfx/
+remotion/public/fallback_music.wav
+remotion/public/logo.*

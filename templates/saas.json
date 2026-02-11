@@ -1,0 +1,28 @@
+{
+  "name": "saas",
+  "displayName": "Modern SaaS",
+  "colors": {
+    "background": "#ffffff",
+    "primary": "#2563eb",
+    "secondary": "#1e40af",
+    "accent": "#3b82f6",
+    "text": "#111827",
+    "textMuted": "#6b7280"
+  },
+  "typography": {
+    "headingFont": "Inter",
+    "bodyFont": "Inter",
+    "codeFont": "JetBrains Mono"
+  },
+  "transitions": {
+    "default": "slide-left",
+    "intro": "fade",
+    "outro": "fade"
+  },
+  "effects": {
+    "scanlines": false,
+    "crt": false,
+    "particles": "none"
+  },
+  "musicPreference": "corporate"
+}
