@@ -13,13 +13,60 @@ python cli.py main https://github.com/honojs/hono --style hacker --duration 30
 git clone https://github.com/youruser/product-launch-video.git
 cd product-launch-video
 
-# Install
+# Install Python dependencies
 pip install -r requirements.txt
+
+# Install Playwright browser (needed for website screenshots)
+playwright install chromium
+
+# Install Remotion dependencies
+cd remotion && npm install && cd ..
+
+# Run guided setup (checks deps + prompts for API keys)
 python cli.py setup
 
-# Generate
+# Generate your first video
 python cli.py main https://github.com/your/project
 ```
+
+### API Keys
+
+Create a `.env` file (copy from `.env.example`):
+
+```
+ANTHROPIC_API_KEY=sk-ant-...    # Required — Claude writes the script
+ELEVENLABS_API_KEY=...          # Optional — skip with --no-voiceover
+GITHUB_TOKEN=ghp_...            # Optional — avoids GitHub rate limits
+```
+
+### Usage Examples
+
+```bash
+# Simplest — just give it a URL
+python cli.py main https://github.com/fastify/fastify
+
+# Hacker-themed 45-second vertical video
+python cli.py main https://github.com/rust-lang/rust --style hacker --duration 45 --format vertical
+
+# SaaS-style, no voiceover, custom output path
+python cli.py main https://stripe.com --style saas --no-voiceover -o my-video.mp4
+
+# Preview in browser before rendering
+python cli.py main https://github.com/vercel/next.js --preview
+
+# Just generate the JSON spec (no render)
+python cli.py main https://github.com/denoland/deno --spec-only
+
+# Re-render from a previously generated spec
+python cli.py main dummy --from-spec output/video_spec.json
+```
+
+### Output
+
+Everything lands in `output/`:
+- `output/video_spec.json` — the spec (inspectable, re-renderable)
+- `output/voiceover/voiceover.mp3` — the narration audio
+- Final `.mp4` video file
 
 ## How It Works
 
