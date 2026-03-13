@@ -79,7 +79,9 @@ async def generate_video(url: str, options: VideoOptions) -> Path:
 
         # Run beat analysis in a thread (asyncio.to_thread requires 3.9+)
         loop = asyncio.get_event_loop()
-        beats_future = loop.run_in_executor(None, analyze_beats, music_path)
+        beats_future = loop.run_in_executor(
+            None, analyze_beats, music_path, float(options.duration)
+        )
 
         # Generate SFX in parallel too
         sfx_future = loop.run_in_executor(
@@ -161,7 +163,7 @@ def _render_with_remotion(spec_path: Path, output_path: Path) -> None:
 
     cmd = [
         "npx", "remotion", "render",
-        "src/Root.tsx",
+        "src/index.ts",
         "LaunchVideo",
         str(output_path),
         "--props", str(spec_path),

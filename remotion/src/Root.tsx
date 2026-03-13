@@ -31,6 +31,8 @@ const DEFAULT_SPEC: VideoSpec = {
     voiceoverVolume: 1.0,
     beats: [],
     drops: [],
+    sfxWhooshPath: "",
+    sfxImpactPath: "",
   },
   scenes: [
     {
@@ -102,6 +104,12 @@ export const RemotionRoot: React.FC = () => {
         width={DEFAULT_SPEC.meta.width}
         height={DEFAULT_SPEC.meta.height}
         defaultProps={DEFAULT_SPEC}
+        calculateMetadata={({ props }) => ({
+          durationInFrames: props.meta.durationInFrames,
+          fps: props.meta.fps,
+          width: props.meta.width,
+          height: props.meta.height,
+        })}
       />
     </>
   );

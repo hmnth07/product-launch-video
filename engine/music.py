@@ -43,7 +43,7 @@ def select_track(style: str, duration: int) -> Path:
     return _ASSETS_DIR / "placeholder.mp3"
 
 
-def analyze_beats(audio_path: Path) -> BeatAnalysis:
+def analyze_beats(audio_path: Path, duration: float = 30.0) -> BeatAnalysis:
     """Extract beat timestamps, tempo, and energy peaks using librosa.
 
     Returns a BeatAnalysis with:
@@ -54,7 +54,7 @@ def analyze_beats(audio_path: Path) -> BeatAnalysis:
     """
     if not audio_path.exists():
         console.print("[yellow]Audio file not found, generating synthetic beats.[/yellow]")
-        return _generate_synthetic_beats(tempo=120.0, duration=45.0)
+        return _generate_synthetic_beats(tempo=120.0, duration=duration)
 
     import librosa
 
@@ -299,7 +299,7 @@ def generate_sfx(output_dir: Path, sample_rate: int = 44100) -> Dict[str, Path]:
     return results
 
 
-def _generate_synthetic_beats(tempo: float = 120.0, duration: float = 45.0) -> BeatAnalysis:
+def _generate_synthetic_beats(tempo: float = 120.0, duration: float = 30.0) -> BeatAnalysis:
     """Generate synthetic beat data when no audio file is available."""
     beat_interval = 60.0 / tempo
     beats = []

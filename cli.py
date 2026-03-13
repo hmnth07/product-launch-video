@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import asyncio
 import json
+import sys
 from pathlib import Path
 from typing import Optional
 
@@ -154,7 +155,7 @@ def timeline(
 
     console.print("[cyan]Analyzing music beats...[/cyan]")
     track = select_track(style, duration)
-    beats = analyze_beats(track)
+    beats = analyze_beats(track, float(duration))
 
     console.print("[cyan]Computing timeline...[/cyan]")
     tl = compute_timeline(video_script, beats, float(duration), fps=30)
@@ -197,7 +198,7 @@ def setup() -> None:
     # 2. Install Playwright chromium
     console.print("[cyan]Checking Playwright chromium...[/cyan]")
     result = subprocess.run(
-        ["python", "-m", "playwright", "install", "chromium"],
+        [sys.executable, "-m", "playwright", "install", "chromium"],
         capture_output=True,
         text=True,
     )
