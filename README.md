@@ -10,7 +10,7 @@ python cli.py main https://github.com/honojs/hono --style hacker --duration 30
 
 ```bash
 # Clone
-git clone https://github.com/youruser/product-launch-video.git
+git clone https://github.com/hmnth07/product-launch-video.git
 cd product-launch-video
 
 # Install Python dependencies
@@ -31,13 +31,30 @@ python cli.py main https://github.com/your/project
 
 ### API Keys
 
-Create a `.env` file (copy from `.env.example`):
+`python cli.py setup` asks for these and writes `.env` for you. To do it by hand, copy `.env.example` to `.env`:
 
 ```
 ANTHROPIC_API_KEY=sk-ant-...    # Required — Claude writes the script
 ELEVENLABS_API_KEY=...          # Optional — skip with --no-voiceover
 GITHUB_TOKEN=ghp_...            # Optional — avoids GitHub rate limits
 ```
+
+| Key | Where to get it | Cost |
+|-----|-----------------|------|
+| `ANTHROPIC_API_KEY` | [console.anthropic.com](https://console.anthropic.com) → API Keys | Pay-as-you-go; a video costs a few cents |
+| `ELEVENLABS_API_KEY` | [elevenlabs.io](https://elevenlabs.io) → Profile → API Keys | Free tier (10,000 characters/month) covers many videos |
+| `GITHUB_TOKEN` | GitHub → Settings → Developer settings → Personal access tokens (no scopes needed) | Free |
+
+> **The Anthropic key needs API credits.** A Claude Pro/Max subscription on claude.ai does **not** include API usage. Add credits under **Plans & Billing** at console.anthropic.com, and make sure you add them to the same organization the key belongs to. If you see `Your credit balance is too low to access the Anthropic API`, this is why. New credits can take a few minutes to become active.
+
+### Music
+
+Music tracks aren't included in the repo (licensing). Without one, LaunchVid generates a simple fallback beat so the video still renders. For better results, either:
+
+- drop one or more `.mp3` files into `assets/music/` (tracks are picked by style; file names containing `electronic`, `corporate` or `acoustic` match `hacker`, `enterprise`/`saas` and `indie`), or
+- pass a track per video: `--music path/to/track.mp3`
+
+Use royalty-free music you have the rights to (e.g. Pixabay Music, YouTube Audio Library).
 
 ### Usage Examples
 
@@ -151,7 +168,18 @@ product-launch-video/
 
 - Python 3.8+
 - Node.js 18+
-- API keys: `ANTHROPIC_API_KEY` (required), `ELEVENLABS_API_KEY` (optional for voiceover)
+- Internet access during rendering (fonts are loaded from Google Fonts)
+- API keys: `ANTHROPIC_API_KEY` with credits (required), `ELEVENLABS_API_KEY` (optional for voiceover)
+
+## Troubleshooting
+
+| Problem | Fix |
+|---------|-----|
+| `Your credit balance is too low` | Add API credits at console.anthropic.com → Plans & Billing (see [API Keys](#api-keys)) |
+| Video has no narration | Check `ELEVENLABS_API_KEY` in `.env`, or your ElevenLabs monthly character quota |
+| Website screenshots missing | Run `playwright install chromium` |
+| GitHub `403` / rate limit | Add a `GITHUB_TOKEN` to `.env` |
+| Want to tweak before rendering | Use `--preview` to open Remotion Studio, or `--spec-only` then edit `output/video_spec.json` and re-render with `--from-spec` |
 
 ## License
 
