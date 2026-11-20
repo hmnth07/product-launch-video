@@ -2,6 +2,7 @@ import React from "react";
 import {
   AbsoluteFill,
   interpolate,
+  Sequence,
   useCurrentFrame,
 } from "remotion";
 import type { TransitionType, ThemeSpec } from "../utils/types";
@@ -13,14 +14,21 @@ interface Props {
   transitionFrames: number;
   isFirst: boolean;
   isLast: boolean;
+  /** Frames this scene overlaps the previous one (0 = back-to-back). */
+  overlapPrev?: number;
+  /** Frames this scene overlaps the next one (0 = back-to-back). */
+  overlapNext?: number;
   children: React.ReactNode;
 }
 
 /**
- * Wraps scene content and applies entry/exit crossfade animations.
- * - Entry: first `transitionFrames` frames — fade/slide/zoom content IN (skipped for first scene)
- * - Exit: last `transitionFrames` frames — fade/slide/zoom content OUT (skipped for last scene)
- * - Middle: full opacity, no transform
+ * Wraps scene content and applies entry/exit animations.
+ *
+ * When scenes overlap (the timeline does this so cuts land on beats), the
+ * outgoing scene finishes fading out in the first half of the overlap and the
+ * incoming scene fades in during the second half. That way two scenes' text is
+ * never fully visible on top of each other.
+ * With no overlap, each side uses `transitionFrames`.
  */
 export const SceneWrapper: React.FC<Props> = ({
   type,
@@ -29,26 +37,40 @@ export const SceneWrapper: React.FC<Props> = ({
   transitionFrames,
   isFirst,
   isLast,
+  overlapPrev = 0,
+  overlapNext = 0,
   children,
 }) => {
   const frame = useCurrentFrame();
 
-  // Entry progress: 0 → 1 over first transitionFrames (skip for first scene)
+  // Entry window (local frames)
+  const entryStart = overlapPrev > 0 ? Math.floor(overlapPrev / 2) : 0;
+  const entryEnd = overlapPrev > 0 ? Math.max(overlapPrev, entryStart + 1) : transitionFrames;
+
+  // Exit window (local frames)
+  const exitStart =
+    overlapNext > 0 ? durationInFrames - overlapNext : durationInFrames - transitionFrames;
+  const exitEnd =
+    overlapNext > 0
+      ? Math.max(durationInFrames - Math.ceil(overlapNext / 2), exitStart + 1)
+      : durationInFrames;
+
   const entryProgress = isFirst
     ? 1
-    : interpolate(frame, [0, transitionFrames], [0, 1], {
+    : interpolate(frame, [entryStart, entryEnd], [0, 1], {
         extrapolateLeft: "clamp",
         extrapolateRight: "clamp",
       });
 
-  // Exit progress: 0 → 1 over last transitionFrames (skip for last scene)
-  const exitStart = durationInFrames - transitionFrames;
   const exitProgress = isLast
     ? 0
-    : interpolate(frame, [exitStart, durationInFrames], [0, 1], {
+    : interpolate(frame, [exitStart, exitEnd], [0, 1], {
         extrapolateLeft: "clamp",
         extrapolateRight: "clamp",
       });
+
+  // Scene's own animations start when it actually becomes visible.
+  const contentDelay = isFirst ? 0 : entryStart;
 
   // Combined opacity: entry fades in, exit fades out
   const entryOpacity = getOpacity(type, entryProgress);
@@ -62,7 +84,7 @@ export const SceneWrapper: React.FC<Props> = ({
     entryProgress < 1 ? entryTransform : exitProgress > 0 ? exitTransform : undefined;
 
   // Special overlay effects (glitch, terminal-boot, fade-scanlines)
-  const overlay = getOverlay(type, theme, frame, transitionFrames, entryProgress, isFirst);
+  const overlay = getOverlay(type, theme, frame - entryStart, entryEnd - entryStart, entryProgress, isFirst);
 
   return (
     <AbsoluteFill>
@@ -72,7 +94,9 @@ export const SceneWrapper: React.FC<Props> = ({
           transform,
         }}
       >
-        {children}
+        <Sequence from={contentDelay} name="content">
+          {children}
+        </Sequence>
       </AbsoluteFill>
       {overlay}
     </AbsoluteFill>
@@ -154,7 +178,7 @@ function getOverlay(
   entryProgress: number,
   isFirst: boolean,
 ): React.ReactNode {
-  if (isFirst) return null;
+  if (isFirst || frame < 0) return null;
 
   switch (type) {
     case "glitch":

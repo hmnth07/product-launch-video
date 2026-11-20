@@ -2,6 +2,7 @@ import { AbsoluteFill, Img, staticFile } from "remotion";
 import type { IntroData, ThemeSpec } from "../utils/types";
 import { useBeatPulse, useFadeIn, useSpringIn, useTypewriter } from "../utils/animations";
 import { getThemeStyles } from "../styles/themes";
+import { useLayout } from "../utils/layout";
 
 interface Props {
   data: IntroData;
@@ -17,6 +18,7 @@ export const IntroScene: React.FC<Props> = ({ data, theme, beats = [] }) => {
   const lineFade = useFadeIn(22);
   const beatPulse = useBeatPulse(beats);
 
+  const { portrait } = useLayout();
   const isHacker = theme.name === "hacker";
   // Always call the hook (Rules of Hooks), only use the result conditionally
   const typedName = useTypewriter(data.projectName, 1.5);
@@ -37,9 +39,9 @@ export const IntroScene: React.FC<Props> = ({ data, theme, beats = [] }) => {
           <Img
             src={logoSrc}
             style={{
-              width: 96,
-              height: 96,
-              borderRadius: 20,
+              width: 160,
+              height: 160,
+              borderRadius: 32,
               objectFit: "cover",
             }}
           />
@@ -51,9 +53,11 @@ export const IntroScene: React.FC<Props> = ({ data, theme, beats = [] }) => {
         style={{
           ...styles.heading,
           ...titleFade,
-          fontSize: 72,
+          fontSize: portrait ? 120 : 150,
+          fontWeight: 800,
+          letterSpacing: "-0.03em",
           textAlign: "center",
-          maxWidth: "80%",
+          maxWidth: "88%",
           transform: `${titleFade.transform || ""} scale(${beatPulse})`.trim(),
         }}
       >
@@ -68,11 +72,11 @@ export const IntroScene: React.FC<Props> = ({ data, theme, beats = [] }) => {
         style={{
           ...styles.body,
           ...taglineFade,
-          fontSize: 28,
+          fontSize: portrait ? 48 : 52,
           color: theme.textMuted,
-          marginTop: 20,
+          marginTop: 32,
           textAlign: "center",
-          maxWidth: "70%",
+          maxWidth: "80%",
         }}
       >
         {data.tagline}
@@ -82,11 +86,11 @@ export const IntroScene: React.FC<Props> = ({ data, theme, beats = [] }) => {
       <div
         style={{
           ...lineFade,
-          width: 80,
-          height: 4,
+          width: 140,
+          height: 6,
           backgroundColor: theme.primary,
           borderRadius: 2,
-          marginTop: 32,
+          marginTop: 48,
         }}
       />
     </AbsoluteFill>

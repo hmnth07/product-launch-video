@@ -1,4 +1,5 @@
 import { AbsoluteFill, interpolate, spring, useCurrentFrame, useVideoConfig } from "remotion";
+import React from "react";
 import type { FlowData, ThemeSpec } from "../utils/types";
 import { getThemeStyles } from "../styles/themes";
 
@@ -7,27 +8,19 @@ interface Props {
   theme: ThemeSpec;
 }
 
-const MAX_STEPS = 10;
+const STEP_DELAY = 8;
 
 export const FlowScene: React.FC<Props> = ({ data, theme }) => {
   const styles = getThemeStyles(theme);
   const frame = useCurrentFrame();
-  const { fps, durationInFrames } = useVideoConfig();
+  const { fps } = useVideoConfig();
 
-  const framesPerStep = Math.floor(
-    durationInFrames / Math.max(data.steps.length, 1)
-  );
-
-  // Pre-compute all fade animations at the top level (no hooks in loops)
-  const fadeStyles = Array.from({ length: MAX_STEPS }, (_, i) => {
-    const delay = i * 8;
-    const progress = spring({
-      frame: frame - delay,
-      fps,
-      config: { damping: 14, mass: 0.3, stiffness: 200 },
-    });
-    return { opacity: progress };
-  });
+  const steps = data.steps.slice(0, 8);
+  // Fewer steps → bigger type; keeps 5–6 steps comfortably inside 1080px.
+  const many = steps.length > 4;
+  const circle = many ? 92 : 110;
+  const textSize = many ? 60 : 72;
+  const connector = many ? 28 : 44;
 
   return (
     <AbsoluteFill style={styles.container}>
@@ -35,73 +28,73 @@ export const FlowScene: React.FC<Props> = ({ data, theme }) => {
         style={{
           display: "flex",
           flexDirection: "column",
-          alignItems: "center",
+          alignItems: "flex-start",
           justifyContent: "center",
-          gap: 32,
-          padding: 80,
-          width: "100%",
+          padding: 100,
         }}
       >
-        {data.steps.map((step, i) => {
-          const stepDelay = i * 8;
-          const isActive = frame >= stepDelay;
-          const fadeIn = fadeStyles[i] || { opacity: 0 };
+        {steps.map((step, i) => {
+          const delay = i * STEP_DELAY;
+          const progress = spring({
+            frame: frame - delay,
+            fps,
+            config: { damping: 14, mass: 0.3, stiffness: 200 },
+          });
+          const isActive = frame >= delay;
+          const lineProgress = spring({
+            frame: frame - delay - 4,
+            fps,
+            config: { damping: 20, stiffness: 150 },
+          });
 
           return (
-            <div
-              key={i}
-              style={{
-                display: "flex",
-                alignItems: "center",
-                gap: 24,
-                ...fadeIn,
-                width: "60%",
-              }}
-            >
-              {/* Step number */}
+            <React.Fragment key={i}>
               <div
                 style={{
-                  width: 48,
-                  height: 48,
-                  borderRadius: "50%",
-                  backgroundColor: isActive ? theme.primary : `${theme.primary}30`,
-                  color: isActive ? theme.background : theme.textMuted,
                   display: "flex",
                   alignItems: "center",
-                  justifyContent: "center",
-                  fontSize: 20,
-                  fontWeight: 700,
-                  fontFamily: theme.headingFont,
-                  flexShrink: 0,
+                  gap: 40,
+                  opacity: progress,
+                  transform: `translateX(${interpolate(progress, [0, 1], [-60, 0])}px)`,
                 }}
               >
-                {i + 1}
-              </div>
-
-              {/* Step text */}
-              <div
-                style={{
-                  ...styles.body,
-                  fontSize: 24,
-                }}
-              >
-                {step}
-              </div>
-
-              {/* Connector line */}
-              {i < data.steps.length - 1 && (
                 <div
                   style={{
-                    position: "absolute",
-                    left: "calc(50% - 30% + 24px)",
-                    top: `${48 + i * 80 + 48}px`,
-                    width: 2,
-                    height: 32,
-                    backgroundColor: `${theme.primary}30`,
+                    width: circle,
+                    height: circle,
+                    borderRadius: "50%",
+                    backgroundColor: isActive ? theme.primary : `${theme.primary}30`,
+                    color: theme.background,
+                    display: "flex",
+                    alignItems: "center",
+                    justifyContent: "center",
+                    fontSize: circle * 0.45,
+                    fontWeight: 800,
+                    fontFamily: theme.headingFont,
+                    flexShrink: 0,
+                    boxShadow: `0 0 40px ${theme.primary}50`,
+                  }}
+                >
+                  {i + 1}
+                </div>
+                <div style={{ ...styles.body, fontSize: textSize, fontWeight: 600 }}>
+                  {step}
+                </div>
+              </div>
+
+              {i < steps.length - 1 && (
+                <div
+                  style={{
+                    width: 4,
+                    height: connector,
+                    marginLeft: circle / 2 - 2,
+                    backgroundColor: `${theme.primary}60`,
+                    transform: `scaleY(${lineProgress})`,
+                    transformOrigin: "top",
                   }}
                 />
               )}
-            </div>
+            </React.Fragment>
           );
         })}
       </div>

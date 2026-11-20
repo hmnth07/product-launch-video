@@ -9,6 +9,7 @@
   },
   "dependencies": {
     "@remotion/cli": "4.0.242",
+    "@remotion/google-fonts": "4.0.242",
     "@remotion/media-utils": "4.0.242",
     "@remotion/player": "4.0.242",
     "prism-react-renderer": "^2.3.1",

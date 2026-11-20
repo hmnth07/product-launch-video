@@ -5,8 +5,10 @@ import { SceneWrapper } from "./components/TransitionLayer";
 import { AudioLayer } from "./components/AudioLayer";
 import { SfxLayer } from "./components/SfxLayer";
 import { getThemeStyles, getThemeEffects } from "./styles/themes";
+import { withFontStacks } from "./styles/fonts";
 
-export const LaunchVideo: React.FC<VideoSpec> = (spec) => {
+export const LaunchVideo: React.FC<VideoSpec> = (rawSpec) => {
+  const spec = { ...rawSpec, theme: withFontStacks(rawSpec.theme) };
   const styles = getThemeStyles(spec.theme);
   const effects = getThemeEffects(spec.theme.name);
   const lastIdx = spec.scenes.length - 1;
@@ -15,7 +17,16 @@ export const LaunchVideo: React.FC<VideoSpec> = (spec) => {
   return (
     <AbsoluteFill style={styles.container}>
       {/* Scene sequences */}
-      {spec.scenes.map((scene, i) => (
+      {spec.scenes.map((scene, i) => {
+        const prev = spec.scenes[i - 1];
+        const next = spec.scenes[i + 1];
+        const overlapPrev = prev
+          ? Math.max(0, prev.startFrame + prev.durationInFrames - scene.startFrame)
+          : 0;
+        const overlapNext = next
+          ? Math.max(0, scene.startFrame + scene.durationInFrames - next.startFrame)
+          : 0;
+        return (
         <Sequence
           key={i}
           from={scene.startFrame}
@@ -29,11 +40,14 @@ export const LaunchVideo: React.FC<VideoSpec> = (spec) => {
             transitionFrames={transitionFrames}
             isFirst={i === 0}
             isLast={i === lastIdx}
+            overlapPrev={overlapPrev}
+            overlapNext={overlapNext}
           >
             <SceneRouter scene={scene} theme={spec.theme} beats={spec.audio.beats} />
           </SceneWrapper>
         </Sequence>
-      ))}
+        );
+      })}
 
       {/* Scanlines overlay for hacker theme */}
       {effects.scanlines && (

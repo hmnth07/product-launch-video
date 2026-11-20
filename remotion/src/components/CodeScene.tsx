@@ -35,49 +35,51 @@ export const CodeScene: React.FC<Props> = ({ data, theme }) => {
       <div
         style={{
           ...containerFade,
-          width: "80%",
-          maxWidth: 900,
+          width: "86%",
+          maxWidth: 1500,
+          position: "relative",
         }}
       >
         {/* Window chrome */}
         <div
           style={{
             backgroundColor: isHacker ? "#161b22" : "#e8eaed",
-            borderTopLeftRadius: 12,
-            borderTopRightRadius: 12,
-            padding: "12px 16px",
+            borderTopLeftRadius: 20,
+            borderTopRightRadius: 20,
+            padding: "20px 28px",
             display: "flex",
-            gap: 8,
+            alignItems: "center",
+            gap: 14,
           }}
         >
           <div
             style={{
-              width: 12,
-              height: 12,
+              width: 20,
+              height: 20,
               borderRadius: "50%",
               backgroundColor: "#ff5f57",
             }}
           />
           <div
             style={{
-              width: 12,
-              height: 12,
+              width: 20,
+              height: 20,
               borderRadius: "50%",
               backgroundColor: "#febc2e",
             }}
           />
           <div
             style={{
-              width: 12,
-              height: 12,
+              width: 20,
+              height: 20,
               borderRadius: "50%",
               backgroundColor: "#28c840",
             }}
           />
           <span
             style={{
-              marginLeft: 12,
-              fontSize: 13,
+              marginLeft: 16,
+              fontSize: 24,
               color: theme.textMuted,
               fontFamily: theme.codeFont,
             }}
@@ -89,8 +91,8 @@ export const CodeScene: React.FC<Props> = ({ data, theme }) => {
         {/* Code block */}
         <div
           style={{
-            borderBottomLeftRadius: 12,
-            borderBottomRightRadius: 12,
+            borderBottomLeftRadius: 20,
+            borderBottomRightRadius: 20,
             overflow: "hidden",
             boxShadow: `0 20px 60px rgba(0,0,0,0.3)`,
           }}
@@ -100,12 +102,13 @@ export const CodeScene: React.FC<Props> = ({ data, theme }) => {
               <pre
                 style={{
                   ...style,
-                  padding: 24,
+                  padding: "36px 32px",
                   margin: 0,
-                  fontSize: 18,
-                  lineHeight: 1.7,
+                  fontSize: 38,
+                  lineHeight: 1.6,
+                  whiteSpace: "pre-wrap",
                   fontFamily: theme.codeFont,
-                  minHeight: 200,
+                  minHeight: 360,
                 }}
               >
                 {tokens.map((line, i) => {
@@ -131,12 +134,12 @@ export const CodeScene: React.FC<Props> = ({ data, theme }) => {
                       <span
                         style={{
                           display: "inline-block",
-                          width: 40,
+                          width: 56,
                           color: theme.textMuted,
                           opacity: 0.5,
                           userSelect: "none",
                           textAlign: "right",
-                          marginRight: 16,
+                          marginRight: 28,
                         }}
                       >
                         {lineNum}
@@ -157,10 +160,10 @@ export const CodeScene: React.FC<Props> = ({ data, theme }) => {
           <div
             style={{
               position: "absolute",
-              bottom: 40,
-              right: 100,
-              width: 10,
-              height: 22,
+              bottom: 36,
+              right: 40,
+              width: 20,
+              height: 42,
               backgroundColor: theme.primary,
               opacity: frame % 30 < 15 ? 1 : 0,
             }}

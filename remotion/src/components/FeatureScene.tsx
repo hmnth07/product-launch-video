@@ -3,6 +3,7 @@ import React from "react";
 import type { FeatureData, ThemeSpec } from "../utils/types";
 import { useBeatPulse, useFadeIn, useSlideIn } from "../utils/animations";
 import { getThemeStyles } from "../styles/themes";
+import { useLayout } from "../utils/layout";
 
 interface Props {
   data: FeatureData;
@@ -17,6 +18,7 @@ export const FeatureScene: React.FC<Props> = ({ data, theme, beats = [] }) => {
   const screenshotAnim = useSlideIn("right", 10, 300);
   const beatPulse = useBeatPulse(beats);
 
+  const { stacked } = useLayout();
   const hasScreenshot = !!data.screenshotPath && data.screenshotPath.length > 0;
 
   return (
@@ -24,11 +26,11 @@ export const FeatureScene: React.FC<Props> = ({ data, theme, beats = [] }) => {
       <div
         style={{
           display: "flex",
-          flexDirection: "row",
+          flexDirection: stacked ? "column" : "row",
           alignItems: "center",
           justifyContent: "center",
-          gap: 60,
-          padding: 80,
+          gap: stacked ? 64 : 80,
+          padding: stacked ? "100px 72px" : "80px 100px",
           width: "100%",
           height: "100%",
         }}
@@ -36,18 +38,21 @@ export const FeatureScene: React.FC<Props> = ({ data, theme, beats = [] }) => {
         {/* Text side */}
         <div
           style={{
-            flex: hasScreenshot ? "0 0 45%" : "0 0 70%",
+            flex: stacked ? "0 0 auto" : hasScreenshot ? "0 0 38%" : "0 0 80%",
             display: "flex",
             flexDirection: "column",
             justifyContent: "center",
+            textAlign: stacked || !hasScreenshot ? "center" : "left",
           }}
         >
           <div
             style={{
               ...styles.heading,
               ...headlineAnim,
-              fontSize: 48,
-              marginBottom: 20,
+              fontSize: hasScreenshot ? 88 : 120,
+              fontWeight: 800,
+              letterSpacing: "-0.02em",
+              marginBottom: 28,
               transform: `${headlineAnim.transform || ""} scale(${beatPulse})`.trim(),
             }}
           >
@@ -57,9 +62,9 @@ export const FeatureScene: React.FC<Props> = ({ data, theme, beats = [] }) => {
             style={{
               ...styles.body,
               ...descAnim,
-              fontSize: 24,
+              fontSize: hasScreenshot ? 40 : 52,
               color: theme.textMuted,
-              lineHeight: 1.6,
+              lineHeight: 1.4,
             }}
           >
             {data.description}
@@ -70,16 +75,17 @@ export const FeatureScene: React.FC<Props> = ({ data, theme, beats = [] }) => {
         {hasScreenshot && (
           <div
             style={{
-              flex: "0 0 50%",
+              flex: stacked ? "0 0 auto" : "0 0 58%",
+              width: stacked ? "100%" : undefined,
               ...screenshotAnim,
             }}
           >
             <div
               style={{
-                borderRadius: 12,
+                borderRadius: 20,
                 overflow: "hidden",
-                boxShadow: `0 20px 60px ${theme.primary}25`,
-                border: `1px solid ${theme.primary}20`,
+                boxShadow: `0 30px 90px ${theme.primary}30, 0 10px 30px rgba(0,0,0,0.35)`,
+                border: `2px solid ${theme.primary}30`,
               }}
             >
               <ScreenshotImg path={data.screenshotPath!} theme={theme} />

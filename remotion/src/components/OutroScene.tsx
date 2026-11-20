@@ -21,8 +21,12 @@ export const OutroScene: React.FC<Props> = ({ data, theme }) => {
         style={{
           ...styles.heading,
           ...nameFade,
-          fontSize: 56,
-          marginBottom: 24,
+          fontSize: 130,
+          fontWeight: 800,
+          letterSpacing: "-0.03em",
+          textAlign: "center",
+          maxWidth: "88%",
+          marginBottom: 56,
         }}
       >
         {data.projectName}
@@ -34,12 +38,13 @@ export const OutroScene: React.FC<Props> = ({ data, theme }) => {
           ...ctaFade,
           backgroundColor: theme.primary,
           color: theme.background,
-          padding: "18px 48px",
-          borderRadius: 12,
-          fontSize: 28,
+          padding: "30px 80px",
+          borderRadius: 20,
+          fontSize: 52,
+          boxShadow: `0 20px 60px ${theme.primary}40`,
           fontWeight: 700,
           fontFamily: theme.headingFont,
-          marginBottom: 32,
+          marginBottom: 48,
         }}
       >
         {data.cta}
@@ -50,7 +55,7 @@ export const OutroScene: React.FC<Props> = ({ data, theme }) => {
         style={{
           ...styles.body,
           ...urlFade,
-          fontSize: 22,
+          fontSize: 40,
           color: theme.textMuted,
           fontFamily: theme.codeFont,
         }}
@@ -64,8 +69,8 @@ export const OutroScene: React.FC<Props> = ({ data, theme }) => {
           ...useFadeIn(18),
           position: "absolute",
           bottom: 80,
-          width: 200,
-          height: 4,
+          width: 360,
+          height: 6,
           background: `linear-gradient(90deg, transparent, ${theme.primary}, transparent)`,
           borderRadius: 2,
         }}

@@ -20,9 +20,9 @@ export const MetricsScene: React.FC<Props> = ({ data, theme, beats = [] }) => {
           flexDirection: "row",
           alignItems: "center",
           justifyContent: "center",
-          gap: 60,
+          gap: 72,
           flexWrap: "wrap",
-          padding: 80,
+          padding: 100,
         }}
       >
         {data.items.map((item, i) => (
@@ -54,19 +54,23 @@ const MetricCard: React.FC<{
         display: "flex",
         flexDirection: "column",
         alignItems: "center",
-        gap: 16,
-        minWidth: 220,
+        gap: 20,
+        minWidth: 420,
+        padding: "56px 64px",
+        borderRadius: 28,
+        borderWidth: 2,
         transform: `${cardFade.transform || ""} scale(${beatPulse})`.trim(),
       }}
     >
       {/* Icon */}
-      <div style={{ fontSize: 40 }}>{icon}</div>
+      <div style={{ fontSize: 72 }}>{icon}</div>
 
       {/* Animated counter */}
       <div
         style={{
           ...styles.heading,
-          fontSize: 56,
+          fontSize: 140,
+          fontWeight: 800,
           color: theme.primary,
         }}
       >
@@ -77,9 +81,10 @@ const MetricCard: React.FC<{
       <div
         style={{
           ...styles.body,
-          fontSize: 18,
+          fontSize: 36,
           color: theme.textMuted,
           textAlign: "center",
+          maxWidth: 420,
         }}
       >
         {item.label}
